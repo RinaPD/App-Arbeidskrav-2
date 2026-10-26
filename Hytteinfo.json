@@ -1,1 +1,36 @@
-vi skal lage json dokument med innhold og info. dette er bare for å gjøre klar struktur
+// vi skal lage json dokument med innhold og info. 
+// dette er bare for å gjøre klar struktur. 
+// denne er ikke koblet til dokumentet enda. men har lagt inn litt info så vi kan bruke dokumentet til testing
+//alle linjer med dobbel skråstrek må fjernes før den kan brukes skikkerlig, hvis ikke kaster json feil tilbake
+[
+  {
+    "navn": "Fjellro",
+    "lokasjon": "Geilo, Buskerud",
+    "beskrivelse": "En koselig tømmerhytte med utsikt over fjellene. Hytta har plass til seks personer og ligger nær både turstier og skiløyper."
+  },
+  {
+    "navn": "Sjøgløtt",
+    "lokasjon": "Kragerø, Telemark",
+    "beskrivelse": "En lys sommerhytte ved sjøen med egen brygge. Her er det gode muligheter for bading, båtturer og rolige dager på terrassen."
+  },
+  {
+    "navn": "Skogtun",
+    "lokasjon": "Trysil, Innlandet",
+    "beskrivelse": "En familievennlig hytte omgitt av skog. Området har fine turmuligheter om sommeren og preparerte langrennsløyper om vinteren."
+  },
+  {
+    "navn": "Nordlys",
+    "lokasjon": "Tromsø, Troms",
+    "beskrivelse": "En moderne hytte med store vinduer og utsikt mot fjorden. På klare vinterkvelder kan nordlyset ofte sees fra området."
+  },
+  {
+    "navn": "Vannkanten",
+    "lokasjon": "Lillehammer, Innlandet",
+    "beskrivelse": "En rolig hytte ved et lite vann. Hytta har kano tilgjengelig og passer godt for fiske, bading og avslappende helger."
+  }
+  {
+    "navn": "Slangen Seter",
+    "lokasjon": "Skåbu, innlandet",
+    "beskrivelse": "et mindre hyttemiljø med flere hytter som ligger nær flere fjelltopper og turstier. Hyttene har moderne fasiliteter og passer godt for både familier og vennegrupper. Til tider holder gåren som er tilhørende rideleir for de som er interesert i dette"
+  }
+]
