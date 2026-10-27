@@ -1,50 +1,50 @@
 [
   {
-    "Id": "1",
+    "id": 1,
     "navn": "Fjellro",
     "lokasjon": "Geilo, Buskerud",
-    "Sengeplasser": "6",
-    "PrisPrNatt": "350",
+    "sengeplasser": 6,
+    "prisPrNatt": 350,
     "beskrivelse": "En koselig tømmerhytte med utsikt over fjellene. Hytta har plass til seks personer og ligger nær både turstier og skiløyper."
   },
   {
-    "Id": "2",
+    "id": 2,
     "navn": "Sjøgløtt",
     "lokasjon": "Kragerø, Telemark",
-    "Sengeplasser": "4",
-    "PrisPrNatt": "250",
+    "sengeplasser": 4,
+    "prisPrNatt": 250,
     "beskrivelse": "En lys sommerhytte ved sjøen med egen brygge. Her er det gode muligheter for bading, båtturer og rolige dager på terrassen."
   },
   {
-    "Id": "3",
+    "id": 3,
     "navn": "Skogtun",
     "lokasjon": "Trysil, Innlandet",
-    "Sengeplasser": "8",
-    "PrisPrNatt": "400",
+    "sengeplasser": 8,
+    "prisPrNatt": 400,
     "beskrivelse": "En familievennlig hytte omgitt av skog. Området har fine turmuligheter om sommeren og preparerte langrennsløyper om vinteren."
   },
   {
-    "Id": "4",
+    "id": 4,
     "navn": "Nordlys",
     "lokasjon": "Tromsø, Troms",
-    "Sengeplasser":"4",
-    "PrisPrNatt": "300",
+    "sengeplasser": 4,
+    "prisPrNatt": 300,
     "beskrivelse": "En moderne hytte med store vinduer og utsikt mot fjorden. På klare vinterkvelder kan nordlyset ofte sees fra området."
   },
   {
-    "Id": "5",
+    "id": 5,
     "navn": "Vannkanten",
     "lokasjon": "Lillehammer, Innlandet",
-    "Sengeplasser": "4",
-    "PrisPrNatt": "200",
+    "sengeplasser": 4,
+    "prisPrNatt": 200,
     "beskrivelse": "En rolig hytte ved et lite vann. Hytta har kano tilgjengelig og passer godt for fiske, bading og avslappende helger."
   },
   {
-    "Id": "6",
+    "id": 6,
     "navn": "Slangen Seter",
-    "lokasjon": "Skåbu, innlandet",
-    "Sengeplasser": "10",
-    "PrisPrNatt": "500",
-    "beskrivelse": "et mindre hyttemiljø med flere hytter som ligger nær flere fjelltopper og turstier. Hyttene har moderne fasiliteter og passer godt for både familier og vennegrupper. Til tider holder gåren som er tilhørende rideleir for de som er interesert i dette"
+    "lokasjon": "Skåbu, Innlandet",
+    "sengeplasser": 10,
+    "prisPrNatt": 500,
+    "beskrivelse": "Et mindre hyttemiljø med flere hytter som ligger nær fjelltopper og turstier. Hyttene har moderne fasiliteter og passer godt for både familier og vennegrupper. Til tider holder den tilhørende gården rideleir for de som er interessert i dette."
   }
 ]
