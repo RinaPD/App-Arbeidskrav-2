@@ -1,7 +1,3 @@
-// vi skal lage json dokument med innhold og info. 
-// dette er bare for å gjøre klar struktur. 
-// denne er ikke koblet til dokumentet enda. men har lagt inn litt info så vi kan bruke dokumentet til testing
-//alle linjer med dobbel skråstrek må fjernes før den kan brukes skikkerlig, hvis ikke kaster json feil tilbake
 [
   {
     "navn": "Fjellro",
@@ -27,7 +23,7 @@
     "navn": "Vannkanten",
     "lokasjon": "Lillehammer, Innlandet",
     "beskrivelse": "En rolig hytte ved et lite vann. Hytta har kano tilgjengelig og passer godt for fiske, bading og avslappende helger."
-  }
+  },
   {
     "navn": "Slangen Seter",
     "lokasjon": "Skåbu, innlandet",
