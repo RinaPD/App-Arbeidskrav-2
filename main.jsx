@@ -1,6 +1,11 @@
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import "./style.css";
+import hytter from "./Hytteinfo.json";
+import HytteListe from "./components/HytteListe";
+import HytteDetaljer from "./components/Hyttedetaljer";
+import Handlekurv from "./components/Handlekurv";
 
 function App() {
   const [items, setItems] = useState([
@@ -9,9 +14,10 @@ function App() {
     "Type tur",
     "Startdato",
   ]);
+
   const [inputValue, setInputValue] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-  const [melding, setMelding] = useState("");
+  const [handlekurv, setHandlekurv] = useState([]);
 
   function addItem(event) {
     event.preventDefault();
@@ -27,18 +33,31 @@ function App() {
     setErrorMessage("");
   }
 
-  function bestillHytte() {
-    setMelding("Hytte bestilt!");
+  function leggTilIHandlekurv(bestilling) {
+    setHandlekurv((forrigeHandlekurv) => [
+      ...forrigeHandlekurv,
+      bestilling,
+    ]);
+  }
+
+  function fjernFraHandlekurv(index) {
+    setHandlekurv((forrigeHandlekurv) =>
+      forrigeHandlekurv.filter((bestilling, i) => i !== index)
+    );
   }
 
   return (
     <div className="layout">
-      <header className="header">TiU – Turplattform (Studentprosjekt USN)</header>
+      <header className="header">
+        TiU – Turplattform (Studentprosjekt USN)
+      </header>
 
       <nav className="navbar">
         <ul>
           <li>Turer</li>
-          <li>Hytter</li>
+          <li>
+            <Link to="/hytter">Hytter</Link>
+          </li>
           <li>Kart</li>
           <li>Chat</li>
           <li>Annonser</li>
@@ -60,7 +79,9 @@ function App() {
           <button type="submit">Legg til element</button>
         </form>
 
-        <div id="error" role="status">{errorMessage || "\u00a0"}</div>
+        <div id="error" role="status">
+          {errorMessage || "\u00a0"}
+        </div>
 
         <ul id="liste">
           {items.map((item, index) => (
@@ -70,20 +91,57 @@ function App() {
       </aside>
 
       <main className="content">
-        <h2>Kartvisning</h2>
-        <p>Her vises kartet, turer, hytter og filtrerte resultater.</p>
         <h1>TiU – Turappen</h1>
         <p>Studentoppgave ved USN</p>
-        <p>Her skal vi vise hyttene våre.</p>
-        <button type="button" onClick={bestillHytte}>Bestill hytte</button>
-        <p>{melding}</p>
+
+        <Link to="/handlekurv">
+          Handlekurv ({handlekurv.length})
+        </Link>
+
+        <Routes>
+          <Route
+            path="/"
+            element={<HytteListe hytter={hytter} />}
+          />
+
+          <Route
+            path="/hytter"
+            element={<HytteListe hytter={hytter} />}
+          />
+
+          <Route
+            path="/hytter/:id"
+            element={
+              <HytteDetaljer
+                hytter={hytter}
+                leggTilIHandlekurv={leggTilIHandlekurv}
+              />
+            }
+          />
+
+          <Route
+            path="/handlekurv"
+            element={
+              <Handlekurv
+                handlekurv={handlekurv}
+                fjernFraHandlekurv={fjernFraHandlekurv}
+              />
+            }
+          />
+        </Routes>
       </main>
 
       <footer className="footer">
-        <p>© 2026 Turistforeningen i Utopia – Studentprosjekt USN</p>
+        <p>
+          © 2026 Turistforeningen i Utopia – Studentprosjekt USN
+        </p>
       </footer>
     </div>
   );
 }
 
-createRoot(document.getElementById("root")).render(<App />);
+createRoot(document.getElementById("root")).render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+);

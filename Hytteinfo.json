@@ -1,36 +1,50 @@
-// vi skal lage json dokument med innhold og info. 
-// dette er bare for å gjøre klar struktur. 
-// denne er ikke koblet til dokumentet enda. men har lagt inn litt info så vi kan bruke dokumentet til testing
-//alle linjer med dobbel skråstrek må fjernes før den kan brukes skikkerlig, hvis ikke kaster json feil tilbake
 [
   {
+    "id": 1,
     "navn": "Fjellro",
     "lokasjon": "Geilo, Buskerud",
+    "sengeplasser": 6,
+    "prisPrNatt": 350,
     "beskrivelse": "En koselig tømmerhytte med utsikt over fjellene. Hytta har plass til seks personer og ligger nær både turstier og skiløyper."
   },
   {
+    "id": 2,
     "navn": "Sjøgløtt",
     "lokasjon": "Kragerø, Telemark",
+    "sengeplasser": 4,
+    "prisPrNatt": 250,
     "beskrivelse": "En lys sommerhytte ved sjøen med egen brygge. Her er det gode muligheter for bading, båtturer og rolige dager på terrassen."
   },
   {
+    "id": 3,
     "navn": "Skogtun",
     "lokasjon": "Trysil, Innlandet",
+    "sengeplasser": 8,
+    "prisPrNatt": 400,
     "beskrivelse": "En familievennlig hytte omgitt av skog. Området har fine turmuligheter om sommeren og preparerte langrennsløyper om vinteren."
   },
   {
+    "id": 4,
     "navn": "Nordlys",
     "lokasjon": "Tromsø, Troms",
+    "sengeplasser": 4,
+    "prisPrNatt": 300,
     "beskrivelse": "En moderne hytte med store vinduer og utsikt mot fjorden. På klare vinterkvelder kan nordlyset ofte sees fra området."
   },
   {
+    "id": 5,
     "navn": "Vannkanten",
     "lokasjon": "Lillehammer, Innlandet",
+    "sengeplasser": 4,
+    "prisPrNatt": 200,
     "beskrivelse": "En rolig hytte ved et lite vann. Hytta har kano tilgjengelig og passer godt for fiske, bading og avslappende helger."
   },
   {
+    "id": 6,
     "navn": "Slangen Seter",
-    "lokasjon": "Skåbu, innlandet",
-    "beskrivelse": "et mindre hyttemiljø med flere hytter som ligger nær flere fjelltopper og turstier. Hyttene har moderne fasiliteter og passer godt for både familier og vennegrupper. Til tider holder gåren som er tilhørende rideleir for de som er interesert i dette"
+    "lokasjon": "Skåbu, Innlandet",
+    "sengeplasser": 10,
+    "prisPrNatt": 500,
+    "beskrivelse": "Et mindre hyttemiljø med flere hytter som ligger nær fjelltopper og turstier. Hyttene har moderne fasiliteter og passer godt for både familier og vennegrupper. Til tider holder den tilhørende gården rideleir for de som er interessert i dette."
   }
 ]

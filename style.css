@@ -54,3 +54,37 @@
   align-items: center;
   justify-content: center;
 }
+
+/* Musepeker på klikkbare elementer */
+button,
+a,
+.hytte-kort {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Hover-effekt på knapper og lenker */
+button:hover,
+a:hover {
+  opacity: 0.8;
+}
+
+/* Hover-effekt på hyttekort */
+.hytte-kort:hover {
+  background-color: #e8f0e8;
+  transform: translateY(-3px);
+}
+
+.hytte-kort {
+  display: block;
+  padding: 20px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+
+  text-decoration: none;
+  color: inherit;
+}
