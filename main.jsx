@@ -9,12 +9,20 @@ import Handlekurv from "./components/Handlekurv";
 
 function App() {
   const [handlekurv, setHandlekurv] = useState([]);
+
   function leggTilIHandlekurv(bestilling) {
-  setHandlekurv((forrigeHandlekurv) => [
-    ...forrigeHandlekurv,
-    bestilling
-  ]);
-}
+    setHandlekurv((forrigeHandlekurv) => [
+      ...forrigeHandlekurv,
+      bestilling
+    ]);
+  }
+
+  function fjernFraHandlekurv(index) {
+    setHandlekurv((forrigeHandlekurv) =>
+      forrigeHandlekurv.filter((bestilling, i) => i !== index)
+    );
+  }
+
   return (
     <div>
       <h1>TiU – Turappen</h1>
@@ -45,7 +53,11 @@ function App() {
 
 <Route
   path="/handlekurv"
-  element={<Handlekurv handlekurv={handlekurv} />}
+  element={
+  <Handlekurv 
+  handlekurv={handlekurv} 
+  fjernFraHandlekurv={fjernFraHandlekurv}
+    />}
 />     </Routes>
     </div>
   );
