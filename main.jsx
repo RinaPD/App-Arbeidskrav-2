@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
-import "./style.css";
+import "./css/style.css";
 import hytter from "./Hytteinfo.json";
 import HytteListe from "./components/HytteListe";
 import HytteDetaljer from "./components/Hyttedetaljer";
@@ -91,6 +91,11 @@ function App() {
       </aside>
 
       <main className="content">
+        <img
+         src="/bilder/snøfjell.jpeg"
+         alt="Fjellandskap"
+         style={{ width: "100%", maxHeight: "200px", objectFit: "cover" }}
+        />
         <h1>TiU – Turappen</h1>
         <p>Studentoppgave ved USN</p>
 
