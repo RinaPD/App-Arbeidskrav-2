@@ -5,7 +5,8 @@
     "lokasjon": "Geilo, Buskerud",
     "sengeplasser": 6,
     "prisPrNatt": 350,
-    "beskrivelse": "En koselig tømmerhytte med utsikt over fjellene. Hytta har plass til seks personer og ligger nær både turstier og skiløyper."
+    "beskrivelse": "En koselig tømmerhytte med utsikt over fjellene. Hytta har plass til seks personer og ligger nær både turstier og skiløyper.",
+    "image": "Bilder/Fjellro.webp"
   },
   {
     "id": 2,
@@ -13,7 +14,8 @@
     "lokasjon": "Kragerø, Telemark",
     "sengeplasser": 4,
     "prisPrNatt": 250,
-    "beskrivelse": "En lys sommerhytte ved sjøen med egen brygge. Her er det gode muligheter for bading, båtturer og rolige dager på terrassen."
+    "beskrivelse": "En lys sommerhytte ved sjøen med egen brygge. Her er det gode muligheter for bading, båtturer og rolige dager på terrassen.",
+    "image": "Bilder/Sjøgløtt.webp"
   },
   {
     "id": 3,
@@ -21,7 +23,8 @@
     "lokasjon": "Trysil, Innlandet",
     "sengeplasser": 8,
     "prisPrNatt": 400,
-    "beskrivelse": "En familievennlig hytte omgitt av skog. Området har fine turmuligheter om sommeren og preparerte langrennsløyper om vinteren."
+    "beskrivelse": "En familievennlig hytte omgitt av skog. Området har fine turmuligheter om sommeren og preparerte langrennsløyper om vinteren.",
+    "image": "Bilder/Skogtun.webp"
   },
   {
     "id": 4,
@@ -29,7 +32,8 @@
     "lokasjon": "Tromsø, Troms",
     "sengeplasser": 4,
     "prisPrNatt": 300,
-    "beskrivelse": "En moderne hytte med store vinduer og utsikt mot fjorden. På klare vinterkvelder kan nordlyset ofte sees fra området."
+    "beskrivelse": "En moderne hytte med store vinduer og utsikt mot fjorden. På klare vinterkvelder kan nordlyset ofte sees fra området.",
+    "image": "Bilder/Nordlys.webp"
   },
   {
     "id": 5,
@@ -37,7 +41,8 @@
     "lokasjon": "Lillehammer, Innlandet",
     "sengeplasser": 4,
     "prisPrNatt": 200,
-    "beskrivelse": "En rolig hytte ved et lite vann. Hytta har kano tilgjengelig og passer godt for fiske, bading og avslappende helger."
+    "beskrivelse": "En rolig hytte ved et lite vann. Hytta har kano tilgjengelig og passer godt for fiske, bading og avslappende helger.",
+    "image": "Bilder/Vannanten.webp"
   },
   {
     "id": 6,
@@ -45,6 +50,7 @@
     "lokasjon": "Skåbu, Innlandet",
     "sengeplasser": 10,
     "prisPrNatt": 500,
-    "beskrivelse": "Et mindre hyttemiljø med flere hytter som ligger nær fjelltopper og turstier. Hyttene har moderne fasiliteter og passer godt for både familier og vennegrupper. Til tider holder den tilhørende gården rideleir for de som er interessert i dette."
+    "beskrivelse": "Et mindre hyttemiljø med flere hytter som ligger nær fjelltopper og turstier. Hyttene har moderne fasiliteter og passer godt for både familier og vennegrupper. Til tider holder den tilhørende gården rideleir for de som er interessert i dette.",
+    "image": "Bilder/SlangenSeter.webp"
   }
 ]

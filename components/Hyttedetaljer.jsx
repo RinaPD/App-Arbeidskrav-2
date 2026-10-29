@@ -42,6 +42,11 @@ function HytteDetaljer({ hytter, leggTilIHandlekurv }) {
   return (
     <div>
       <h2>{hytte.navn}</h2>
+      <img
+        className="hytte-detalj-bilde"
+        src={import.meta.env.BASE_URL + hytte.image}
+        alt={`Bilde av ${hytte.navn}`}
+      />
       <p>Sted: {hytte.lokasjon}</p>
       <p>Sengeplasser: {hytte.sengeplasser}</p>
       <p>Pris per natt: {hytte.prisPrNatt} kr</p>
