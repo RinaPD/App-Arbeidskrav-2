@@ -83,8 +83,6 @@ a:hover {
   border-radius: 10px;
   background-color: #fff;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  cursor: pointer;
-
   text-decoration: none;
   color: inherit;
 }
@@ -104,4 +102,374 @@ a:hover {
   object-fit: cover;
   border-radius: 8px;
   margin-bottom: 20px;
+}
+
+.handlekurv-lenke-omrade {
+  display: flex;
+  justify-content: flex-end;
+  margin: 18px 0;
+}
+
+.handlekurv-lenke {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  color: #fff;
+  background: #245c46;
+  border: 1px solid #245c46;
+  border-radius: 12px;
+  font: 700 0.95rem/1.2 Inter, "Segoe UI", Arial, sans-serif;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(36, 92, 70, 0.18);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.handlekurv-lenke:hover {
+  opacity: 1;
+  background: #194733;
+  box-shadow: 0 6px 16px rgba(36, 92, 70, 0.25);
+  transform: translateY(-1px);
+}
+
+.handlekurv-lenke:focus-visible,
+.handlekurv-utforsk:focus-visible,
+.handlekurv-fjern:focus-visible,
+.tilbake-hytter:focus-visible,
+.legg-til-handlekurv:focus-visible {
+  outline: 3px solid #e8a33a;
+  outline-offset: 3px;
+}
+
+.handlekurv-ikon {
+  width: 22px;
+  height: 22px;
+}
+
+.handlekurv-antall {
+  display: grid;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  place-items: center;
+  color: #194733;
+  background: #f2bf62;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.handlekurv {
+  max-width: 860px;
+  margin: 28px auto;
+  padding: clamp(22px, 4vw, 42px);
+  color: #25372f;
+  background: #f7f9f7;
+  border: 1px solid #e4ebe5;
+  border-radius: 20px;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.handlekurv-topp {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.handlekurv-overtekst,
+.handlekurv-kort-overtekst {
+  margin: 0 0 8px;
+  color: #b06b16;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.handlekurv-topp h2 {
+  margin: 0;
+  color: #173f30;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.handlekurv-intro {
+  margin: 10px 0 0;
+  color: #63736a;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.handlekurv-bestillingsteller {
+  flex: 0 0 auto;
+  padding: 9px 13px;
+  color: #245c46;
+  background: #e5efe8;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.handlekurv-bestillinger {
+  display: grid;
+  gap: 16px;
+}
+
+.handlekurv-kort {
+  padding: clamp(18px, 3vw, 26px);
+  background: #fff;
+  border: 1px solid #e1e9e3;
+  border-left: 5px solid #3e7b60;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(29, 61, 44, 0.06);
+}
+
+.handlekurv-kort-topp {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.handlekurv-kort-overtekst {
+  margin-bottom: 6px;
+  color: #718078;
+  font-size: 0.66rem;
+}
+
+.handlekurv-kort h3 {
+  margin: 0;
+  color: #173f30;
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.handlekurv-pris {
+  flex: 0 0 auto;
+  margin: 2px 0 0;
+  color: #245c46;
+  font-size: 1.18rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.handlekurv-detaljer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+  padding: 17px 18px;
+  background: #f5f8f5;
+  border-radius: 10px;
+}
+
+.handlekurv-detaljer div {
+  display: grid;
+  gap: 5px;
+}
+
+.handlekurv-detaljer span {
+  color: #718078;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.handlekurv-detaljer strong {
+  color: #2b4035;
+  font-size: 0.93rem;
+  font-weight: 700;
+}
+
+.handlekurv-kort-bunn {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.handlekurv-fjern {
+  padding: 8px 12px;
+  color: #9a3e35;
+  background: #fff;
+  border: 1px solid #e7c9c5;
+  border-radius: 8px;
+  font: 650 0.82rem/1.2 Inter, "Segoe UI", Arial, sans-serif;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.handlekurv-fjern:hover {
+  opacity: 1;
+  background: #fff3f1;
+  border-color: #d99a92;
+}
+
+.handlekurv-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 20px;
+  padding: 22px 24px;
+  color: #fff;
+  background: #194733;
+  border-radius: 14px;
+}
+
+.handlekurv-total div {
+  display: grid;
+  gap: 5px;
+}
+
+.handlekurv-total span {
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+.handlekurv-total small {
+  color: #c4d7ca;
+  font-size: 0.8rem;
+}
+
+.handlekurv-total strong {
+  color: #f5c66f;
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.handlekurv-tom {
+  display: grid;
+  justify-items: center;
+  padding: 38px 20px;
+  text-align: center;
+  background: #fff;
+  border: 1px dashed #cbd9ce;
+  border-radius: 14px;
+}
+
+.handlekurv-tom-ikon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 14px;
+  place-items: center;
+  color: #245c46;
+  background: #e8f1eb;
+  border-radius: 18px;
+}
+
+.handlekurv-tom-ikon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.handlekurv-tom h3 {
+  margin: 0;
+  color: #173f30;
+  font-size: 1.2rem;
+}
+
+.handlekurv-tom p {
+  max-width: 380px;
+  margin: 9px 0 20px;
+  color: #63736a;
+  line-height: 1.6;
+}
+
+.handlekurv-utforsk {
+  display: inline-flex;
+  padding: 11px 17px;
+  color: #fff;
+  background: #245c46;
+  border-radius: 9px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.handlekurv-utforsk:hover {
+  opacity: 1;
+  background: #194733;
+}
+
+.tilbake-hytter {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  padding: 11px 16px;
+  color: #245c46;
+  background: #e8f1eb;
+  border: 1px solid #c9dbce;
+  border-radius: 10px;
+  font: 700 0.92rem/1.2 Inter, "Segoe UI", Arial, sans-serif;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.tilbake-hytter span {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.tilbake-hytter:hover {
+  opacity: 1;
+  background: #dcebe0;
+  border-color: #9fbea9;
+  transform: translateX(-2px);
+}
+
+.legg-til-handlekurv {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  padding: 12px 18px;
+  color: #fff;
+  background: #245c46;
+  border: 1px solid #245c46;
+  border-radius: 10px;
+  font: 700 0.95rem/1.2 Inter, "Segoe UI", Arial, sans-serif;
+  box-shadow: 0 4px 12px rgba(36, 92, 70, 0.18);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.legg-til-handlekurv:hover:not(:disabled) {
+  opacity: 1;
+  background: #194733;
+  box-shadow: 0 6px 16px rgba(36, 92, 70, 0.25);
+  transform: translateY(-1px);
+}
+
+.legg-til-handlekurv:disabled {
+  color: #68766d;
+  background: #e4e9e5;
+  border-color: #d3dbd5;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .handlekurv-topp {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .handlekurv-detaljer {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .handlekurv-detaljer div {
+    grid-template-columns: 100px 1fr;
+    align-items: baseline;
+  }
+
+  .handlekurv-total {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }

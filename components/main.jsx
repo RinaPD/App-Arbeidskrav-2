@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
-import "/Css/style.css";
+import "../Css/style.css";
 import hytter from "../Hytteinfo.json";
 import HytteListe from "./HytteListe";
 import HytteDetaljer from "./Hyttedetaljer";
@@ -99,9 +99,32 @@ function App() {
         <h1>TiU – Turappen</h1>
         <p>Studentoppgave ved USN</p>
 
-        <Link to="/handlekurv">
-          Handlekurv ({handlekurv.length})
-        </Link>
+        <div className="handlekurv-lenke-omrade">
+          <Link
+            className="handlekurv-lenke"
+            to="/handlekurv"
+            aria-label={`Handlekurv, ${handlekurv.length} bestillinger`}
+          >
+            <svg
+              className="handlekurv-ikon"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <circle cx="10" cy="19" r="1.4" fill="currentColor" />
+              <circle cx="18" cy="19" r="1.4" fill="currentColor" />
+            </svg>
+            <span>Handlekurv</span>
+            <span className="handlekurv-antall">{handlekurv.length}</span>
+          </Link>
+        </div>
 
         <Routes>
           <Route

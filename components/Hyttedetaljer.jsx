@@ -85,12 +85,19 @@ function HytteDetaljer({ hytter, leggTilIHandlekurv }) {
 
   <p>Antall netter: {antallNetter}</p>
   <p>Totalpris: {totalPris} kr</p>
-    <button type="submit" disabled={antallNetter <= 0}>
-        Legg til i handlekurv   
+    <button
+      className="legg-til-handlekurv"
+      type="submit"
+      disabled={antallNetter <= 0}
+    >
+      Legg til i handlekurv
     </button>
 </form>
 
-      <Link to="/hytter">Tilbake til alle hytter</Link>
+      <Link className="tilbake-hytter" to="/hytter">
+        <span aria-hidden="true">←</span>
+        Tilbake til alle hytter
+      </Link>
     </div>
   );
 }
