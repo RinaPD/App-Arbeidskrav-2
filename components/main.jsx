@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
-import "./Css/style.css";
-import hytter from "./Hytteinfo.json";
-import HytteListe from "./components/HytteListe";
-import HytteDetaljer from "./components/Hyttedetaljer";
-import Handlekurv from "./components/Handlekurv";
+import "/Css/style.css";
+import hytter from "../Hytteinfo.json";
+import HytteListe from "./HytteListe";
+import HytteDetaljer from "./Hyttedetaljer";
+import Handlekurv from "./Handlekurv";
 
 function App() {
   const [items, setItems] = useState([
