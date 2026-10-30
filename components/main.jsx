@@ -91,6 +91,11 @@ function App() {
       </aside>
 
       <main className="content">
+        <img
+         src="/bilder/snøfjell.jpeg"
+         alt="Fjellandskap"
+         style={{ width: "100%", maxHeight: "200px", objectFit: "cover" }}
+        />
         <h1>TiU – Turappen</h1>
         <p>Studentoppgave ved USN</p>
 
