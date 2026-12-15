@@ -1,23 +1,46 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import "../Css/style.css";
-import hytter from "../Hytteinfo.json";
+import { hentHytter } from "./api";
 import HytteListe from "./HytteListe";
 import HytteDetaljer from "./Hyttedetaljer";
 import Handlekurv from "./Handlekurv";
 
 function App() {
-  const [items, setItems] = useState([
+// hyttedata
+  const [hytter, setHytter] = useState([]);
+  const [laster, setLaster] = useState(true);
+  const [hytteFeil, setHytteFeil] = useState("");
+// handlekurv
+  const [handlekurv, setHandlekurv] = useState([]);
+//filtrering
+   const [items, setItems] = useState([
     "Vanskelighetsgrad",
     "Varighet",
     "Type tur",
     "Startdato",
+
   ]);
 
   const [inputValue, setInputValue] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-  const [handlekurv, setHandlekurv] = useState([]);
+
+  //heter hyttedata fra REST API
+  useEffect(() => {
+    async function lastHytter() {
+      try {
+        const data = await hentHytter();
+        setHytter(data);
+      } catch (error) {
+        setHytteFeil(error.message);
+      } finally {
+        setLaster(false);
+      }
+    }
+
+    lastHytter();
+  }, []);
 
   function addItem(event) {
     event.preventDefault();
@@ -125,8 +148,11 @@ function App() {
             <span className="handlekurv-antall">{handlekurv.length}</span>
           </Link>
         </div>
+        {laster && <p>Laster hytter...</p>}
 
-        <Routes>
+        {hytteFeil && <p role="alert">{hytteFeil}</p>}
+      {!laster && !hytteFeil && (
+         <Routes>
           <Route
             path="/"
             element={<HytteListe hytter={hytter} />}
@@ -157,6 +183,7 @@ function App() {
             }
           />
         </Routes>
+        )}
       </main>
 
       <footer className="footer">

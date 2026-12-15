@@ -1,43 +1,52 @@
 import express from "express";
+import pool from "./db.js";
+import cors from "cors";
 
 const app = express();
 const port = 3030;
 
 app.use(express.json());
+app.use(cors({
+  origin: "http://localhost:5173"
+}));
 
 app.get("/", (req, res) => {
   res.send("Tjeneren fungerer yohoooo!");
 });
-const hytter = [
-  {
-    id: 1,
-    navn: "Fjellro",
-    lokasjon: "Geilo, Buskerud",
-    sengeplasser: 6,
-    prisPrNatt: 350
-  },
-  {
-    id: 2,
-    navn: "Sjøgløtt",
-    lokasjon: "Kragerø, Telemark",
-    sengeplasser: 4,
-    prisPrNatt: 250
-  }
-];
-app.get("/hytter/:id", (req, res) => {
-  const id = Number(req.params.id);
-  const hytte = hytter.find((hytte) => hytte.id === id);
 
-  if (!hytte) {
-    return res.status(404).json({
-      melding: "Finner ikke hytta."
-    });
-  }
+app.get("/hytter/:id", async (req, res) => {
+    const id = Number(req.params.id);
 
-  res.json(hytte);
+    try {
+        const [rows] = await pool.execute(
+            "SELECT * FROM hytter WHERE id = ?",
+            [id]
+        );
+
+        if (rows.length === 0) {
+            return res.status(404).json({
+                melding: "Finner ikke hytta."
+            });
+        }
+
+        res.json(rows[0]);
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            melding: "Databasefeil"
+        });
+    }
 });
-app.post("/hytter", (req, res) => {
-  const { navn, lokasjon, sengeplasser, prisPrNatt } = req.body ?? {};
+app.post("/hytter", async (req, res) => {
+  const {
+    navn,
+    lokasjon,
+    sengeplasser,
+    prisPrNatt,
+    beskrivelse = "",
+    image = ""
+} = req.body ?? {};
 
   if (
     typeof navn !== "string" ||
@@ -54,32 +63,58 @@ app.post("/hytter", (req, res) => {
     });
   }
 
-  const nyHytte = {
-    id: Math.max(0, ...hytter.map((hytte) => hytte.id)) + 1,
-    navn: navn.trim(),
-    lokasjon: lokasjon.trim(),
-    sengeplasser,
-    prisPrNatt
-  };
+  try {
+    const [result] = await pool.execute(
+        `INSERT INTO hytter
+        (navn, lokasjon, sengeplasser, prisPrNatt, beskrivelse, image)
+        VALUES (?, ?, ?, ?, ?, ?)`,
+        [navn.trim(), lokasjon.trim(), sengeplasser,
+         prisPrNatt, beskrivelse, image]
+    );
 
-  hytter.push(nyHytte);
-
-  res.status(201).json(nyHytte);
-});
-app.get("/hytter", (req, res) => {
-  res.json(hytter);
-});
-app.put("/hytter/:id", (req, res) => {
-  const id = Number(req.params.id);
-  const hytte = hytter.find((hytte) => hytte.id === id);
-
-  if (!hytte) {
-    return res.status(404).json({
-      melding: "Finner ikke hytta."
+    res.status(201).json({
+        id: result.insertId,
+        navn: navn.trim(),
+        lokasjon: lokasjon.trim(),
+        sengeplasser,
+        prisPrNatt,
+        beskrivelse,
+        image
     });
-  }
 
-  const { navn, lokasjon, sengeplasser, prisPrNatt } = req.body ?? {};
+} catch (error) {
+    console.error(error);
+    res.status(500).json({
+        melding: "Databasefeil"
+    });
+}
+});
+app.get("/hytter", async (req, res) => {
+    try {
+        const [rows] = await pool.execute(
+            "SELECT * FROM hytter"
+        );
+
+        res.json(rows);
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            melding: "Databasefeil"
+        });
+    }
+});
+
+app.put("/hytter/:id", async (req, res) => {
+  const id = Number(req.params.id);
+  const {
+    navn,
+    lokasjon,
+    sengeplasser,
+    prisPrNatt,
+    beskrivelse = null,
+    image = null
+} = req.body ?? {};
 
   if (
     typeof navn !== "string" ||
@@ -95,29 +130,64 @@ app.put("/hytter/:id", (req, res) => {
       melding: "Oppgi gyldig navn, lokasjon, sengeplasser og pris."
     });
   }
+try {
+    const [result] = await pool.execute(
+        `UPDATE hytter
+         SET navn = ?,
+             lokasjon = ?,
+             sengeplasser = ?,
+             prisPrNatt = ?,
+             beskrivelse = COALESCE(?, beskrivelse),
+             image = COALESCE(?, image)
+         WHERE id = ?`,
+        [navn.trim(), lokasjon.trim(), sengeplasser,
+         prisPrNatt, beskrivelse, image, id]
+    );
 
-  hytte.navn = navn.trim();
-  hytte.lokasjon = lokasjon.trim();
-  hytte.sengeplasser = sengeplasser;
-  hytte.prisPrNatt = prisPrNatt;
+    if (result.affectedRows === 0) {
+        return res.status(404).json({
+            melding: "Finner ikke hytta."
+        });
+    }
 
-  res.json(hytte);
+    const [rows] = await pool.execute(
+        "SELECT * FROM hytter WHERE id = ?",
+        [id]
+    );
+
+    res.json(rows[0]);
+
+} catch (error) {
+    console.error(error);
+    res.status(500).json({
+        melding: "Databasefeil"
+    });
+}
+
 });
-app.delete("/hytter/:id", (req, res) => {
+app.delete("/hytter/:id", async(req, res) => {
   const id = Number(req.params.id);
-  const index = hytter.findIndex((hytte) => hytte.id === id);
+  try {
+    const [result] = await pool.execute(
+        "DELETE FROM hytter WHERE id = ?",
+        [id]
+    );
 
-  if (index === -1) {
+  if (result.affectedRows === 0) {
     return res.status(404).json({
       melding: "Finner ikke hytta."
     });
   }
 
-  hytter.splice(index, 1);
-
   res.status(200).json({
     melding: "Hytta er slettet."
   });
+}catch (error) {
+  console.error(error);
+  res.status(500).json({
+    melding: "Databasefeil"
+  });
+}
 });
 app.listen(port, () => {
   console.log(`Tjeneren kjører på http://localhost:${port}`);

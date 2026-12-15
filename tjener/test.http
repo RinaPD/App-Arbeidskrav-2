@@ -2,25 +2,31 @@ POST http://localhost:3030/hytter
 Content-Type: application/json
 
 {
-  "navn": "Skogtun",
-  "lokasjon": "Trysil, Innlandet",
-  "sengeplasser": 8,
-  "prisPrNatt": 400
+  
+    "navn": "Testhytta",
+    "lokasjon": "Telemark",
+    "sengeplasser": 5,
+    "prisPrNatt": 450,
+    "beskrivelse": "En hytte for testing av API-et.",
+    "image": ""
 }
 ###
 
-GET http://localhost:3030/hytter
+GET http://localhost:3030/hytter/
+
 ###
 
-PUT http://localhost:3030/hytter/1
+PUT http://localhost:3030/hytter/8
 Content-Type: application/json
 
 {
-  "navn": "Fjellro",
-  "lokasjon": "Geilo, Buskerud",
-  "sengeplasser": 6,
-  "prisPrNatt": 450
+    "navn": "Testhytta",
+    "lokasjon": "Telemark",
+    "sengeplasser": 8,
+    "prisPrNatt": 600,
+    "beskrivelse": "Oppdatert beskrivelse av testhytta.",
+    "image": ""
 }
 ###
 
-DELETE http://localhost:3030/hytter/2
+DELETE http://localhost:3030/hytter/8
