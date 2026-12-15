@@ -1,17 +1,20 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
+import HandlekurvLenke from "../HandlekurvLenke.jsx";
 
-function Navbar() {
+function Navbar({ antall }) {
   return (
     <nav className="navbar">
       <ul>
         <li>Turer</li>
         <li>
-          <Link to="/hytter">Hytter</Link>
+          <NavLink to="/hytter">Hytter</NavLink>
         </li>
         <li>Kart</li>
         <li>Chat</li>
         <li>Annonser</li>
       </ul>
+
+      <HandlekurvLenke antall={antall} />
     </nav>
   );
 }
