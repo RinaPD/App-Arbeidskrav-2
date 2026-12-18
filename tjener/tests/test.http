@@ -1,8 +1,14 @@
-POST http://localhost:3030/hytter
+@baseUrl = http://localhost:3030
+@hytteId = 7
+
+### GET - Hent alle hytter
+GET {{baseUrl}}/hytter
+
+### POST - Opprett en ny testhytte
+POST {{baseUrl}}/hytter
 Content-Type: application/json
 
 {
-  
     "navn": "Testhytta",
     "lokasjon": "Telemark",
     "sengeplasser": 5,
@@ -10,13 +16,13 @@ Content-Type: application/json
     "beskrivelse": "En hytte for testing av API-et.",
     "image": ""
 }
-###
 
-GET http://localhost:3030/hytter/
+### GET - Hent én hytte
+# Oppdater hytteId øverst i filen med ID-en til den opprettede testhytta.
+GET {{baseUrl}}/hytter/{{hytteId}}
 
-###
-
-PUT http://localhost:3030/hytter/8
+### PUT - Oppdater testhytta
+PUT {{baseUrl}}/hytter/{{hytteId}}
 Content-Type: application/json
 
 {
@@ -27,6 +33,9 @@ Content-Type: application/json
     "beskrivelse": "Oppdatert beskrivelse av testhytta.",
     "image": ""
 }
-###
 
-DELETE http://localhost:3030/hytter/8
+### DELETE - Slett testhytta
+DELETE {{baseUrl}}/hytter/{{hytteId}}
+
+### GET - Kontroller at testhytta er slettet
+GET {{baseUrl}}/hytter
