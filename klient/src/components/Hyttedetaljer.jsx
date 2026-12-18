@@ -19,7 +19,7 @@ function HytteDetaljer({ hytter, leggTilIHandlekurv }) {
   if (!hytte) {
     return <p>Fant ikke hytten.</p>;
   }
-  const totalPris = antallNetter * hytte.prisPrNatt;
+  const totalPris = antallNetter * Number(hytte.prisPrNatt);
   function handleBestilling(e) {
   e.preventDefault();
 
@@ -30,10 +30,10 @@ function HytteDetaljer({ hytter, leggTilIHandlekurv }) {
   const bestilling = {
     hytteId: hytte.id,
     navn: hytte.navn,
-    ankomst: ankomst,
-    avreise: avreise,
-    antallNetter: antallNetter,
-    totalPris: totalPris
+    ankomst,
+    avreise,
+    antallNetter,
+    totalPris
   };
 
   leggTilIHandlekurv(bestilling);

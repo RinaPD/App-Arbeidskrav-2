@@ -1,0 +1,128 @@
+Leksjon 7. Bygge REST API med Express
+Et API (Application Programming Interface), eller programmeringsgrensesnitt, forteller hvilke funksjoner/metoder/klasser som et system er bygd opp fra. Et API beskriver hvordan et (del-)system kan brukes av andre (del-)systemer – hvordan systemene kan "snakke sammen".
+Webtjenester (web services) blir brukt for å integrere forskjellige systemer, f.eks. ved å automatisk å overføre data fra en database til en annen. En webtjeneste er litt enkelt sagt en samling funksjoner/metoder som kan kalles/utføres fra en annen maskin over et nettverk, altså et web api. Som regel foregår kommunikasjonen ved hjelp av HTTP.
+REST (REpresentational State Transfer) er en teknologi for å lage og bruke webtjenester (web API-er), der man bruker HTTP-aksjonene POST, GET, PUT og DELETE, typisk for å tilby CRUD-operasjoner, der data gjerne overføres på JSON-format.
+Express er et rammeverk for å bygge REST API-er. Man kan f.eks. bruke Express for å gjøre det mulig for eksterne aktører å bruke et datasett man har (a la Yr.no), eller man kan bruke Express for å bygge backend til en webapplikasjon (slik vi skal gjøre i APP2000).
+Vi ser også på GraphQL og SOAP (Simple Object Access Protocol), som er alternativer til REST.
+
+SVAR:
+Leksjon 7 – REST API med Express
+Vi opprettet mappen tjener og startet et eget npm-prosjekt. Etter dette installerte vi Express og laget server.js. Tjeneren kjører lokalt på port 3030 og bruker en JavaScript-liste med hyttedata.
+Vi lagde ruter for alle CRUD-operasjonene: POST legger til en hytte, GET henter alle hytter eller én bestemt hytte, PUT oppdaterer en hytte, og DELETE sletter en hytte. Vi la også inn kontroll av opplysningene som sendes inn. Ugyldige data gir statuskode 400, mens en hytte som ikke finnes, gir 404.
+Vi testet rutene med REST Client i VS Code gjennom filen test.http. Vi kontrollerte at en ny hytte ble lagt til og vist i oversikten, at prisen kunne endres, og at en slettet hytte forsvant fra listen. Vi testet også å slette samme hytte på nytt og fikk forventet svar: 404 Not Found.
+Alle CRUD-operasjonene fungerte i testene. Dataene lagres foreløpig bare i minnet og tilbakestilles når tjeneren startes på nytt. 
+
+
+2. Bygge og teste et REST API med Express [arbeidskrav]
+Ta utgangspunkt i én mulig databasetabell for turappen (prosjekt 2025/2026), og bruk Express for å lage et REST API som tilbyr CRUD-operasjoner mot denne tabellen. Det betyr at dere må lage en Express-rute (route) for hver CRUD-operasjon (innsetting, lesing, oppdatering, sletting).
+I første omgang er det ikke nødvendig å jobbe med en virkelig database. Man kan jobbe mot en JavaScript-tabell, eller bare levere en hardkodet respons til hver forespørsel.
+Hvordan komme i gang? Lag en ny tom mappe "tjener" med et standard npm-prosjekt fra terminalvinduet i VS Code. Velg standardverdier nesten hele veien, men skriv "server.js" som "entry point" i stedet for "index.js" og "module" for "type".
+mkdir tjener
+cd tjener
+npm init
+Installer Express:
+npm install express
+Sett inn testkode i server.js. Endre deretter til port 3030 i server.js. Start serveren med:
+npm start
+Deretter må man redigere server.js for å legge til nye ruter (routes) for de ulike CRUD-operasjonene: GET, POST, PUT eller PATCH, og DELETE.
+Test hver av operasjonene med f.eks. Postman eller REST Client rett i VS Code.
+
+Leksjon 8. Databaseprogrammering – MySQL, ORM og NoSQL
+NoSQL står for "Not Only SQL" og er en samlebetegnelse på databaser som organiserer data på litt andre måter enn det relasjonsdatabasene gjør, ikke bare tabeller, altså. De viktigste NoSQL-familiene er dokumentdatabaser, key-value databaser, kolonnedatabaser og grafdatabaser.
+MongoDB er en mye brukt dokumentdatabase. Mongoose er et JavaScript-bibliotek som gjør det enklere å bruke MongoDB på en objektorientert måte.
+ORM står for Object-Relational Mapping og er en teknologi som skal gjøre det enklere å jobbe med relasjonsdatabaser fra objektorienterte programmeringsspråk. Sequelize er en ORM for JavaScript.
+Vi tar utgangspunkt i et Express REST API med lagring i MySQL via klientbilioteket Mysql2. Deretter skal vi se hvordan MongoDB eller Sequelize kan brukes i stedet for MySQL2. Alle disse løsningene er aktuelle å bruke i APP2000-prosjektet.
+4. CRUD mot turapp [arbeidskrav]
+Ta utgangspunkt i én mulig databasetabell for turappen (prosjekt 2025/2026), og lag et REST API med CRUD-operasjoner mot en av databasetabellene i eget prosjekt. Velg databaseteknologi selv.
+ 
+Leksjon 9. Single Page Web Applications (SPA)
+En Single Page Web Application (SPA) oppleves av brukeren som "én nettside", der deler av siden dynamisk blir oppdatert med nye data fra web-tjeneren heller enn å laste hele nettsiden på nytt. Nettleseren og webtjeneren kommuniserer altså "bak kulissene". Brukeren opplever mindre venting og nettsiden føles mer som en "desktop app".
+Det finnes flere programmeringsteknikker for å få til dette. AJAX står for Asynchronous JavaScript And XML, det er en litt eldre teknikk som bygger på asynkron bruk av XmlHttpRequest-objektet i JavaScript. Axios er et JavaScript-bibliotek som forenkler AJAX-kall mot REST-API-er. Fetch API-et er et Promise-basert alternativ som gir mange av de samme mulighetene som Axios, og er nok den teknikken som er mest aktuell å bruke for oss. WebSockets kan brukes til toveis kommunikasjon mellom nettleser og webtjener i sanntid. Her er en artikkel som diskuterer disse ulike teknologiene.
+I denne leksjonen skal vi bygge en komplett løsning for nettbutikken ved å få React-klienten fra leksjon 6 til å kommunisere med Express REST-API-et vi laget i leksjon 7 og databasekoden vi laget i leksjon 8. Klienten vil bli en SPA som bruker React-hooken useEffect og Fetch for å kommunisere med web-tjeneren.
+MERN-stakken er en bestemt samling av teknologier/verktøy for å bygge webapplikasjoner, der M står for dokumentdatabasen MongoDB, E står for tjenersiderammeverket Express, R står for React og N for Node.js. Vi vil bruke en variant av MERN-stakken, med MySQL i stedet for MongoDB.
+4. Frontend + backend for turappen [arbeidskrav]
+Bygg videre på kode dere har laget tidligere med teknikker gjennomgått i denne leksjonen, slik at dere får en fungerende løsning for turappen (prosjekt 2025/2026).
+ 
+Arkitektur og design av webapplikasjoner:
+Leksjon 7. Bygge REST API med Express
+Et API (Application Programming Interface), eller programmeringsgrensesnitt, forteller hvilke funksjoner/metoder/klasser som et system er bygd opp fra. Et API beskriver hvordan et (del-)system kan brukes av andre (del-)systemer – hvordan systemene kan "snakke sammen".
+Webtjenester (web services) blir brukt for å integrere forskjellige systemer, f.eks. ved å automatisk å overføre data fra en database til en annen. En webtjeneste er litt enkelt sagt en samling funksjoner/metoder som kan kalles/utføres fra en annen maskin over et nettverk, altså et web api. Som regel foregår kommunikasjonen ved hjelp av HTTP.
+REST (REpresentational State Transfer) er en teknologi for å lage og bruke webtjenester (web API-er), der man bruker HTTP-aksjonene POST, GET, PUT og DELETE, typisk for å tilby CRUD-operasjoner, der data gjerne overføres på JSON-format.
+Express er et rammeverk for å bygge REST API-er. Man kan f.eks. bruke Express for å gjøre det mulig for eksterne aktører å bruke et datasett man har (a la Yr.no), eller man kan bruke Express for å bygge backend til en webapplikasjon (slik vi skal gjøre i APP2000).
+Vi ser også på GraphQL og SOAP (Simple Object Access Protocol), som er alternativer til REST.
+
+SVAR:
+Leksjon 7 – REST API med Express
+Vi opprettet mappen tjener og startet et eget npm-prosjekt. Etter dette installerte vi Express og laget server.js. Tjeneren kjører lokalt på port 3030 og bruker en JavaScript-liste med hyttedata.
+Vi lagde ruter for alle CRUD-operasjonene: POST legger til en hytte, GET henter alle hytter eller én bestemt hytte, PUT oppdaterer en hytte, og DELETE sletter en hytte. Vi la også inn kontroll av opplysningene som sendes inn. Ugyldige data gir statuskode 400, mens en hytte som ikke finnes, gir 404.
+Vi testet rutene med REST Client i VS Code gjennom filen test.http. Vi kontrollerte at en ny hytte ble lagt til og vist i oversikten, at prisen kunne endres, og at en slettet hytte forsvant fra listen. Vi testet også å slette samme hytte på nytt og fikk forventet svar: 404 Not Found.
+Alle CRUD-operasjonene fungerte i testene. Dataene lagres foreløpig bare i minnet og tilbakestilles når tjeneren startes på nytt. 
+
+
+2. Bygge og teste et REST API med Express [arbeidskrav]
+Ta utgangspunkt i én mulig databasetabell for turappen (prosjekt 2025/2026), og bruk Express for å lage et REST API som tilbyr CRUD-operasjoner mot denne tabellen. Det betyr at dere må lage en Express-rute (route) for hver CRUD-operasjon (innsetting, lesing, oppdatering, sletting).
+I første omgang er det ikke nødvendig å jobbe med en virkelig database. Man kan jobbe mot en JavaScript-tabell, eller bare levere en hardkodet respons til hver forespørsel.
+Hvordan komme i gang? Lag en ny tom mappe "tjener" med et standard npm-prosjekt fra terminalvinduet i VS Code. Velg standardverdier nesten hele veien, men skriv "server.js" som "entry point" i stedet for "index.js" og "module" for "type".
+mkdir tjener
+cd tjener
+npm init
+Installer Express:
+npm install express
+Sett inn testkode i server.js. Endre deretter til port 3030 i server.js. Start serveren med:
+npm start
+Deretter må man redigere server.js for å legge til nye ruter (routes) for de ulike CRUD-operasjonene: GET, POST, PUT eller PATCH, og DELETE.
+Test hver av operasjonene med f.eks. Postman eller REST Client rett i VS Code.
+
+Leksjon 8. Databaseprogrammering – MySQL, ORM og NoSQL
+NoSQL står for "Not Only SQL" og er en samlebetegnelse på databaser som organiserer data på litt andre måter enn det relasjonsdatabasene gjør, ikke bare tabeller, altså. De viktigste NoSQL-familiene er dokumentdatabaser, key-value databaser, kolonnedatabaser og grafdatabaser.
+MongoDB er en mye brukt dokumentdatabase. Mongoose er et JavaScript-bibliotek som gjør det enklere å bruke MongoDB på en objektorientert måte.
+ORM står for Object-Relational Mapping og er en teknologi som skal gjøre det enklere å jobbe med relasjonsdatabaser fra objektorienterte programmeringsspråk. Sequelize er en ORM for JavaScript.
+Vi tar utgangspunkt i et Express REST API med lagring i MySQL via klientbilioteket Mysql2. Deretter skal vi se hvordan MongoDB eller Sequelize kan brukes i stedet for MySQL2. Alle disse løsningene er aktuelle å bruke i APP2000-prosjektet.
+4. CRUD mot turapp [arbeidskrav]
+Ta utgangspunkt i én mulig databasetabell for turappen (prosjekt 2025/2026), og lag et REST API med CRUD-operasjoner mot en av databasetabellene i eget prosjekt. Velg databaseteknologi selv.
+ 
+Leksjon 9. Single Page Web Applications (SPA)
+En Single Page Web Application (SPA) oppleves av brukeren som "én nettside", der deler av siden dynamisk blir oppdatert med nye data fra web-tjeneren heller enn å laste hele nettsiden på nytt. Nettleseren og webtjeneren kommuniserer altså "bak kulissene". Brukeren opplever mindre venting og nettsiden føles mer som en "desktop app".
+Det finnes flere programmeringsteknikker for å få til dette. AJAX står for Asynchronous JavaScript And XML, det er en litt eldre teknikk som bygger på asynkron bruk av XmlHttpRequest-objektet i JavaScript. Axios er et JavaScript-bibliotek som forenkler AJAX-kall mot REST-API-er. Fetch API-et er et Promise-basert alternativ som gir mange av de samme mulighetene som Axios, og er nok den teknikken som er mest aktuell å bruke for oss. WebSockets kan brukes til toveis kommunikasjon mellom nettleser og webtjener i sanntid. Her er en artikkel som diskuterer disse ulike teknologiene.
+I denne leksjonen skal vi bygge en komplett løsning for nettbutikken ved å få React-klienten fra leksjon 6 til å kommunisere med Express REST-API-et vi laget i leksjon 7 og databasekoden vi laget i leksjon 8. Klienten vil bli en SPA som bruker React-hooken useEffect og Fetch for å kommunisere med web-tjeneren.
+MERN-stakken er en bestemt samling av teknologier/verktøy for å bygge webapplikasjoner, der M står for dokumentdatabasen MongoDB, E står for tjenersiderammeverket Express, R står for React og N for Node.js. Vi vil bruke en variant av MERN-stakken, med MySQL i stedet for MongoDB.
+4. Frontend + backend for turappen [arbeidskrav]
+Bygg videre på kode dere har laget tidligere med teknikker gjennomgått i denne leksjonen, slik at dere får en fungerende løsning for turappen (prosjekt 2025/2026).
+ 
+Arkitektur og design av webapplikasjoner:
+FRONTEND – REACT
+┌─────────────────────────────┐
+│ main.jsx                    │
+│     ↓                       │
+│ App.jsx                     │
+│     ↓                       │
+│ Components / services      │
+│     ↓                       │
+│ api.js                      │
+└─────────────┬───────────────┘
+              │
+          HTTP / JSON
+              │
+┌─────────────▼───────────────┐
+│ BACKEND – EXPRESS           │
+│                             │
+│ server.js                   │
+│     ↓                       │
+│ routes/hytter.js            │
+│     ↓                       │
+│ database/db.js              │
+└─────────────┬───────────────┘
+              │
+         SQL / MySQL2
+              │
+┌─────────────▼───────────────┐
+│ DATABASE – MYSQL            │
+│                             │
+│ hytteutleie                 │
+│     └── hytter              │
+└─────────────────────────────┘
+ 
+
+
+ 
+

@@ -1,0 +1,32 @@
+POST http://localhost:3030/hytter
+Content-Type: application/json
+
+{
+  
+    "navn": "Testhytta",
+    "lokasjon": "Telemark",
+    "sengeplasser": 5,
+    "prisPrNatt": 450,
+    "beskrivelse": "En hytte for testing av API-et.",
+    "image": ""
+}
+###
+
+GET http://localhost:3030/hytter/
+
+###
+
+PUT http://localhost:3030/hytter/8
+Content-Type: application/json
+
+{
+    "navn": "Testhytta",
+    "lokasjon": "Telemark",
+    "sengeplasser": 8,
+    "prisPrNatt": 600,
+    "beskrivelse": "Oppdatert beskrivelse av testhytta.",
+    "image": ""
+}
+###
+
+DELETE http://localhost:3030/hytter/8
